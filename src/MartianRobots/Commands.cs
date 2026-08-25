@@ -1,5 +1,7 @@
 namespace MartianRobots
 {
+    public delegate void Command(Robot robot, Grid grid);
+
    public static class Commands
     {
         public static readonly IReadOnlyDictionary<char, Command> Registry =
@@ -12,21 +14,21 @@ namespace MartianRobots
 
         public static void TurnLeft(Robot robot, Grid grid)
         {
-            robot.Orientation = robot.Orientation.TurnLeft();
+            robot.Direction = robot.Direction.TurnLeft();
         }
 
         public static void TurnRight(Robot robot, Grid grid)
         {
-            robot.Orientation = robot.Orientation.TurnRight();
+            robot.Direction = robot.Direction.TurnRight();
         }
 
         public static void MoveForward(Robot robot, Grid grid)
         {
-            var (dx, dy) = robot.Orientation.Delta();
+            var (dx, dy) = robot.Direction.Delta();
             int newX = robot.X + dx;
             int newY = robot.Y + dy;
 
-            if (grid.InBounds(newX, newY))
+            if (grid.IsWithinBounds(newX, newY))
             {
                 robot.X = newX;
                 robot.Y = newY;

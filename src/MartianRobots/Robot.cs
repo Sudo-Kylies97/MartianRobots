@@ -2,10 +2,10 @@ namespace MartianRobots
 {
    public sealed class Robot
     {
-        public int X { get; private set; }
-        public int Y { get; private set; }
-        public Direction Direction { get; private set; }
-        public bool IsLost { get; private set; }
+        public int X { get; set; }
+        public int Y { get; set; }
+        public Direction Direction { get; set; }
+        public bool IsLost { get; set; }
 
         public Robot(int x, int y, Direction direction)
         {
@@ -13,6 +13,6 @@ namespace MartianRobots
             Y = y;
             Direction = direction;
             IsLost = false;
-        }
+        } 
     }
 }
