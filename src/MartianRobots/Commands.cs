@@ -34,7 +34,12 @@ namespace MartianRobots
                 robot.Y = newY;
                 return;
             }
+            if (grid.HasScent(robot.X, robot.Y))
+            {
+                return;
+            }
 
+            grid.LeaveScent(robot.X, robot.Y);
             robot.IsLost = true;
         }
     }

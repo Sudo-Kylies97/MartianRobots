@@ -91,6 +91,24 @@ namespace MartianRobots
             return (x, y, orientation);
         }
 
+        public static void RunInstructions(Robot robot, string instructions, Grid grid)
+        {
+            foreach (var letter in instructions)
+            {
+                if (!Commands.Registry.TryGetValue(letter, out var command))
+                {
+                    throw new Exception(
+                        $"Unknown instruction '{letter}' in '{instructions}'");
+                }
+
+                command(robot, grid);
+
+                if (robot.IsLost)
+                {
+                    break;
+                }
+            }
+        }
     }
 
 }

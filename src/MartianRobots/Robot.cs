@@ -13,6 +13,12 @@ namespace MartianRobots
             Y = y;
             Direction = direction;
             IsLost = false;
+        }
+
+        public string Report()
+        {
+            var basePart = $"{X} {Y} {Direction}";
+            return IsLost ? $"{basePart} LOST" : basePart;
         } 
     }
 }
